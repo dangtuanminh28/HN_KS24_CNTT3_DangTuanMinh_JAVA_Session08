@@ -68,20 +68,27 @@ public class Main {
     }
 
     public static void showList() {
-        if (list == null) {
+        if (list == null || n == 0) {
             System.out.println("Danh sách trống!");
             return;
         }
-        System.out.println("--------------------------");
-        for (Student s : list) System.out.println(s);
-        System.out.println("--------------------------");
+        for (int i = 0; i < n; i++) {
+            System.out.println(list[i].toString());
+        }
     }
 
     public static void searchByRank() {
         System.out.print("Nhập học lực cần tìm: ");
         String key = sc.nextLine();
-        for (Student s : list) {
-            if (s.getRank().equalsIgnoreCase(key)) System.out.println(s);
+        boolean found = false;
+        for (int i = 0; i < n; i++) {
+            if (list[i].getRank().toLowerCase().equals(key.toLowerCase())) {
+                System.out.println(list[i]);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("Không tìm thấy sinh viên: " + key);
         }
     }
 
