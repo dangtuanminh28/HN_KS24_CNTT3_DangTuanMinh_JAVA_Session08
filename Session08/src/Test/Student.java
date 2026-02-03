@@ -29,4 +29,3 @@ class Student {
                 id, name, score, getRank());
     }
 }
-//
